@@ -112,6 +112,8 @@ dd{max-width:34em}
 .story h3{font-weight:760;font-stretch:108%;font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
 .story p{font-size:clamp(1.0625rem,1.5vw,1.2rem);max-width:36em;margin-top:16px}
 @media(min-width:860px){.story{padding:48px;display:grid;grid-template-columns:1fr 1.15fr;column-gap:56px}.story p:first-child{margin-top:0}}
+.clip{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:4/5;border-radius:14px;margin-top:26px;background:#e9edf3}
+@media(min-width:860px){.story.vid{grid-template-rows:auto 1fr}.story.vid>div{grid-column:2;grid-row:1/3}.clip{grid-column:1;grid-row:2}}
 </style>
 </head>
 <body>
@@ -141,10 +143,11 @@ dd{max-width:34em}
 <div class="story glass"><h3>A check that stops the wrong part being fitted</h3>
 <div><p>When an operator scans a part, the screen checks it's the right one for the unit they're building. If it isn't, they can't finish the step. The screen shows them which part they need and where it goes.</p>
 <p>I designed the screen for Honeywell's production line in Poole. Behind it, I connected a database, an API and SAP Business Technology Platform, so the check happens automatically.</p></div></div>
-<div class="story glass"><h3>A free tool for people who build these screens</h3>
+<div class="story vid glass"><h3>A free tool for people who build these screens</h3>
 <div><p>When a factory screen goes wrong, the first question is what it thought was selected. POD Selection Checker warns you when something doesn't match, and logs every change.</p>
 <p>It's a personal project for SAP Digital Manufacturing, and the code is open. The demo runs on made-up data.</p>
-<p><a class="pill" href="/pod-selection-checker/">Try the demo</a></p></div></div>
+<p><a class="pill" href="/pod-selection-checker/">Try the demo</a></p></div>
+<video class="clip" controls muted playsinline preload="none" width="1080" height="1350" poster="/pod-selection-checker.jpg" aria-label="24-second video of POD Selection Checker warning about two mismatched selections and logging each change"><source src="/pod-selection-checker.mp4" type="video/mp4"></video></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
