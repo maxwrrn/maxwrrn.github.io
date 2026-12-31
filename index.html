@@ -196,6 +196,14 @@ dd{max-width:34em}
 .line{height:clamp(280px,31vw,440px);margin-top:clamp(8px,1.5vw,24px);overflow:hidden;opacity:0;transition:opacity .6s}.line.on{opacity:1}.line canvas{display:block}
 .clip.full{max-width:none;aspect-ratio:16/9}
 @media(min-width:860px){.story .clip.full{grid-column:1/-1;grid-row:auto;margin-top:36px}}
+.star .intro{text-wrap:pretty}
+.star .show{max-width:1560px;margin:clamp(28px,3.6vw,52px) auto 0;padding-inline:10px}
+.star video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:26px;background:#e6ebf2;box-shadow:0 30px 80px rgba(30,45,80,.24),0 0 0 1px rgba(30,45,80,.06);cursor:pointer}
+.star .note{display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin-top:clamp(24px,3vw,40px)}
+.star .note p{font-size:clamp(1.0625rem,1.5vw,1.2rem);max-width:38em}
+.star button{flex:none;min-width:7.4em}
+.what h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.08}
+@media(min-width:700px){.star .show{padding-inline:var(--pad)}.star video{aspect-ratio:16/9;border-radius:34px}.star .note{flex-direction:row;justify-content:space-between;align-items:center;gap:48px}}
 </style>
 </head>
 <body>
@@ -211,7 +219,26 @@ dd{max-width:34em}
 </div>
 <div class="line" id="line" role="img" aria-label="Animation: units move along a factory line and each one is checked. When one has the wrong part, the line stops until the part is swapped."></div></header>
 
-<section class="sec first"><div class="wrap">
+<section class="sec star"><div class="wrap">
+<h2>I built a tool that finds what got lost.</h2>
+<p class="intro">Companies set up their factory software in a test system, then move it to the live one. DM Tenant Compare finds what got lost or changed on the way.</p>
+</div>
+<div class="show"><video id="star" controls muted loop playsinline preload="none" width="1600" height="900" poster="/dm-tenant-compare.jpg?v=3" aria-label="28-second animation: two model bike factories, test and live; the differences are circled, three are shown up close, and a report lists them"><source src="/dm-tenant-compare-tall.mp4" type="video/mp4" media="(max-width:699px)"><source src="/dm-tenant-compare.mp4?v=3" type="video/mp4"></video></div>
+<div class="wrap note"><p>It works with SAP Digital Manufacturing and only reads, so it can't change either system. It's a personal project at an early stage: I've tested it on made-up data, not on a live system. The code is private for now.</p><button class="alt" id="starb" type="button" hidden data-pause="Pause" data-play="Play">Play</button></div>
+<script>
+(function(){
+var v=document.getElementById('star'),b=document.getElementById('starb'),off=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(matchMedia('(max-width:699px)').matches)v.poster='/dm-tenant-compare-tall.jpg';
+v.controls=false;v.muted=true;b.hidden=false;
+function go(){var p=v.play();if(p)p.catch(function(){})}
+function tap(){if(v.paused){off=false;go()}else{off=true;v.pause()}}
+function say(){b.textContent=v.paused?b.dataset.play:b.dataset.pause}
+v.addEventListener('play',say);v.addEventListener('pause',say);v.addEventListener('click',tap);b.addEventListener('click',tap);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!off)go()}else if(!v.paused)v.pause()},{threshold:.35}).observe(v);
+})();
+</script></section>
+
+<section class="sec what"><div class="wrap">
 <h2>What is SAP Digital Manufacturing?</h2>
 <p class="intro">It's the software that runs a factory floor. It does three main jobs.</p>
 <ul class="does">
@@ -222,7 +249,7 @@ dd{max-width:34em}
 </div></section>
 
 <section class="sec"><div class="wrap">
-<h2>Five things I've built</h2>
+<h2>Four more things I've built</h2>
 <div class="story glass"><h3>A check that stops the wrong part being fitted</h3>
 <div><p>When an operator scans a part, the screen checks it's the right one for the unit they're building. If it isn't, they can't finish the step. The screen shows them which part they need and where it goes.</p>
 <p>I designed the screen for Honeywell's production line in Poole. Behind it, I connected a database, an API and SAP Business Technology Platform, so the check happens automatically.</p></div></div>
@@ -235,10 +262,6 @@ dd{max-width:34em}
 <div><p>SAP publishes 97 APIs for Digital Manufacturing, but it's hard to tell what they can't do. This page shows what you can list, create, change and delete, and what you can only read if you already know its name.</p>
 <p>I checked it against SAP's published specifications.</p>
 <p><a class="pill" href="/sap-dm-api/">Open the guide</a></p></div></div>
-<div class="story glass"><h3>A tool that finds what a system move left behind</h3>
-<div><p>Companies set up SAP Digital Manufacturing in a test system first, then move it to the live one. It's easy to miss something. DM Tenant Compare reads both and shows what's missing and what's set up differently.</p>
-<p>It only reads, so it can't change either system. It's a personal project at an early stage: I've tested it on made-up data, not on a live system. The code is private for now.</p></div>
-<video class="clip full" controls muted playsinline preload="none" width="1280" height="720" poster="/dm-tenant-compare.jpg?v=2" aria-label="28-second animation: two model bike factories, test and live, sit side by side; the differences are circled, three are shown up close, and a report lists them"><source src="/dm-tenant-compare.mp4?v=2" type="video/mp4"></video></div>
 <div class="story glass"><h3>An AI audit tool for marketing agencies</h3>
 <div><p>Schematica read a business's website and Google Reviews, then used AI to pick out what to improve. It turned that into a PDF report with the agency's own branding.</p>
 <p>It's an earlier personal project and no longer live. The video is an illustration with invented businesses, not a recording of the app.</p>

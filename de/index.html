@@ -196,6 +196,14 @@ dd{max-width:34em}
 .line{height:clamp(280px,31vw,440px);margin-top:clamp(8px,1.5vw,24px);overflow:hidden;opacity:0;transition:opacity .6s}.line.on{opacity:1}.line canvas{display:block}
 .clip.full{max-width:none;aspect-ratio:16/9}
 @media(min-width:860px){.story .clip.full{grid-column:1/-1;grid-row:auto;margin-top:36px}}
+.star .intro{text-wrap:pretty}
+.star .show{max-width:1560px;margin:clamp(28px,3.6vw,52px) auto 0;padding-inline:10px}
+.star video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:26px;background:#e6ebf2;box-shadow:0 30px 80px rgba(30,45,80,.24),0 0 0 1px rgba(30,45,80,.06);cursor:pointer}
+.star .note{display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin-top:clamp(24px,3vw,40px)}
+.star .note p{font-size:clamp(1.0625rem,1.5vw,1.2rem);max-width:38em}
+.star button{flex:none;min-width:7.4em}
+.what h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.08}
+@media(min-width:700px){.star .show{padding-inline:var(--pad)}.star video{aspect-ratio:16/9;border-radius:34px}.star .note{flex-direction:row;justify-content:space-between;align-items:center;gap:48px}}
 </style>
 </head>
 <body>
@@ -211,7 +219,26 @@ dd{max-width:34em}
 </div>
 <div class="line" id="line" role="img" aria-label="Animation: Geräte laufen über eine Fertigungslinie und werden einzeln geprüft. Ist ein falsches Teil eingebaut, hält die Linie an, bis es ausgetauscht ist."></div></header>
 
-<section class="sec first"><div class="wrap">
+<section class="sec star"><div class="wrap">
+<h2>Mein Tool findet, was verloren ging.</h2>
+<p class="intro">Unternehmen richten ihre Fertigungssoftware erst in einem Testsystem ein und übertragen sie dann ins Livesystem. DM Tenant Compare findet, was dabei verloren ging oder sich verändert hat.</p>
+</div>
+<div class="show"><video id="star" controls muted loop playsinline preload="none" width="1600" height="900" poster="/dm-tenant-compare.jpg?v=3" aria-label="Animation (28 Sekunden, auf Englisch): Zwei Modellfabriken für Fahrräder, Test und Live; die Unterschiede werden eingekreist, drei davon in Nahaufnahme gezeigt und in einem Bericht aufgelistet"><source src="/dm-tenant-compare-tall.mp4" type="video/mp4" media="(max-width:699px)"><source src="/dm-tenant-compare.mp4?v=3" type="video/mp4"></video></div>
+<div class="wrap note"><p>Es arbeitet mit SAP Digital Manufacturing und liest nur, kann also an keinem der Systeme etwas ändern. Es ist ein privates Projekt in einem frühen Stadium: Getestet habe ich es mit erfundenen Daten, nicht an einem Livesystem. Der Code ist vorerst nicht öffentlich.</p><button class="alt" id="starb" type="button" hidden data-pause="Pause" data-play="Abspielen">Abspielen</button></div>
+<script>
+(function(){
+var v=document.getElementById('star'),b=document.getElementById('starb'),off=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(matchMedia('(max-width:699px)').matches)v.poster='/dm-tenant-compare-tall.jpg';
+v.controls=false;v.muted=true;b.hidden=false;
+function go(){var p=v.play();if(p)p.catch(function(){})}
+function tap(){if(v.paused){off=false;go()}else{off=true;v.pause()}}
+function say(){b.textContent=v.paused?b.dataset.play:b.dataset.pause}
+v.addEventListener('play',say);v.addEventListener('pause',say);v.addEventListener('click',tap);b.addEventListener('click',tap);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!off)go()}else if(!v.paused)v.pause()},{threshold:.35}).observe(v);
+})();
+</script></section>
+
+<section class="sec what"><div class="wrap">
 <h2>Was ist SAP Digital Manufacturing?</h2>
 <p class="intro">Die Software, die den Ablauf in der Fertigung steuert. Sie hat drei Hauptaufgaben.</p>
 <ul class="does">
@@ -222,7 +249,7 @@ dd{max-width:34em}
 </div></section>
 
 <section class="sec"><div class="wrap">
-<h2>Fünf Projekte von mir</h2>
+<h2>Vier weitere Projekte von mir</h2>
 <div class="story glass"><h3>Eine Prüfung, die den Einbau falscher Teile verhindert</h3>
 <div><p>Wird ein Teil gescannt, prüft das System, ob es zu der Einheit passt, die gerade gebaut wird. Passt es nicht, lässt sich der Schritt nicht abschließen. Der Bildschirm zeigt, welches Teil gebraucht wird und wohin es gehört.</p>
 <p>Die Oberfläche habe ich für die Fertigungslinie von Honeywell in Poole entworfen. Im Hintergrund habe ich eine Datenbank, eine API und die SAP Business Technology Platform verbunden, damit die Prüfung automatisch läuft.</p></div></div>
@@ -235,10 +262,6 @@ dd{max-width:34em}
 <div><p>SAP veröffentlicht 97 APIs für Digital Manufacturing, aber was damit nicht geht, ist schwer zu erkennen. Diese Seite zeigt, was sich auflisten, anlegen, ändern und löschen lässt und wofür man den Namen schon kennen muss.</p>
 <p>Geprüft habe ich das anhand der veröffentlichten Spezifikationen von SAP.</p>
 <p><a class="pill" href="/sap-dm-api/" hreflang="en">Zum Überblick (Englisch)</a></p></div></div>
-<div class="story glass"><h3>Ein Tool, das zeigt, was beim Systemumzug vergessen wurde</h3>
-<div><p>SAP Digital Manufacturing wird meist zuerst in einem Testsystem eingerichtet und dann ins Livesystem übertragen. Dabei geht leicht etwas verloren. DM Tenant Compare liest beide Systeme und zeigt, was fehlt und was anders eingestellt ist.</p>
-<p>Das Tool liest nur und kann an keinem der Systeme etwas ändern. Es ist ein privates Projekt in einem frühen Stadium: Getestet habe ich es mit erfundenen Daten, nicht an einem Livesystem. Der Code ist vorerst nicht öffentlich.</p></div>
-<video class="clip full" controls muted playsinline preload="none" width="1280" height="720" poster="/dm-tenant-compare.jpg?v=2" aria-label="Animation (28 Sekunden, auf Englisch): Zwei Modellfabriken für Fahrräder, Test und Live, stehen nebeneinander; die Unterschiede werden eingekreist, drei davon in Nahaufnahme gezeigt und in einem Bericht aufgelistet"><source src="/dm-tenant-compare.mp4?v=2" type="video/mp4"></video></div>
 <div class="story glass"><h3>Ein KI-Analysetool für Marketingagenturen</h3>
 <div><p>Schematica hat die Website und die Google-Rezensionen eines Unternehmens ausgewertet und mit KI ermittelt, was sich verbessern lässt. Daraus entstand ein PDF-Bericht im Design der Agentur.</p>
 <p>Es ist ein früheres privates Projekt und nicht mehr online. Das Video ist eine Illustration mit erfundenen Unternehmen, keine Aufnahme der App.</p>
