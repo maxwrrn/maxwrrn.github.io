@@ -201,6 +201,7 @@ dd{max-width:34em}
 .star video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:26px;background:#e6ebf2;box-shadow:0 30px 80px rgba(30,45,80,.24),0 0 0 1px rgba(30,45,80,.06);cursor:pointer}
 .star .note{display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin-top:clamp(24px,3vw,40px)}
 .star .note p{font-size:clamp(1.0625rem,1.5vw,1.2rem);max-width:38em}
+.star .acts{display:flex;flex-wrap:wrap;gap:10px;flex:none}
 .star button{flex:none;min-width:7.4em}
 .what h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.08}
 @media(min-width:700px){.star .show{padding-inline:var(--pad)}.star video{aspect-ratio:16/9;border-radius:34px}.star .note{flex-direction:row;justify-content:space-between;align-items:center;gap:48px}}
@@ -224,7 +225,7 @@ dd{max-width:34em}
 <p class="intro">Unternehmen richten ihre Fertigungssoftware erst in einem Testsystem ein und übertragen sie dann ins Livesystem. DM Tenant Compare findet, was dabei verloren ging oder sich verändert hat.</p>
 </div>
 <div class="show"><video id="star" controls muted loop playsinline preload="none" width="1600" height="900" poster="/dm-tenant-compare.jpg?v=3" aria-label="Animation (28 Sekunden, auf Englisch): Zwei Modellfabriken für Fahrräder, Test und Live; die Unterschiede werden eingekreist, drei davon in Nahaufnahme gezeigt und in einem Bericht aufgelistet"><source src="/dm-tenant-compare-tall.mp4" type="video/mp4" media="(max-width:699px)"><source src="/dm-tenant-compare.mp4?v=3" type="video/mp4"></video></div>
-<div class="wrap note"><p>Es arbeitet mit SAP Digital Manufacturing und liest nur, kann also an keinem der Systeme etwas ändern. Es ist ein privates Projekt in einem frühen Stadium: Getestet habe ich es mit erfundenen Daten, nicht an einem Livesystem. Der Code ist vorerst nicht öffentlich.</p><button class="alt" id="starb" type="button" hidden data-pause="Pause" data-play="Abspielen">Abspielen</button></div>
+<div class="wrap note"><p>Es arbeitet mit SAP Digital Manufacturing und liest nur, kann also an keinem der Systeme etwas ändern. Es ist ein privates Projekt in einem frühen Stadium: Getestet habe ich es mit erfundenen Daten, nicht an einem Livesystem. Der Code ist vorerst nicht öffentlich.</p><div class="acts"><a class="pill" href="/dm-tenant-compare/" hreflang="en">So funktioniert es (Englisch)</a><button class="alt" id="starb" type="button" hidden data-pause="Pause" data-play="Abspielen">Abspielen</button></div></div>
 <script>
 (function(){
 var v=document.getElementById('star'),b=document.getElementById('starb'),off=matchMedia('(prefers-reduced-motion:reduce)').matches;

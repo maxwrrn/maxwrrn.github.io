@@ -201,6 +201,7 @@ dd{max-width:34em}
 .star video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:26px;background:#e6ebf2;box-shadow:0 30px 80px rgba(30,45,80,.24),0 0 0 1px rgba(30,45,80,.06);cursor:pointer}
 .star .note{display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin-top:clamp(24px,3vw,40px)}
 .star .note p{font-size:clamp(1.0625rem,1.5vw,1.2rem);max-width:38em}
+.star .acts{display:flex;flex-wrap:wrap;gap:10px;flex:none}
 .star button{flex:none;min-width:7.4em}
 .what h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.08}
 @media(min-width:700px){.star .show{padding-inline:var(--pad)}.star video{aspect-ratio:16/9;border-radius:34px}.star .note{flex-direction:row;justify-content:space-between;align-items:center;gap:48px}}
@@ -224,7 +225,7 @@ dd{max-width:34em}
 <p class="intro">Companies set up their factory software in a test system, then move it to the live one. DM Tenant Compare finds what got lost or changed on the way.</p>
 </div>
 <div class="show"><video id="star" controls muted loop playsinline preload="none" width="1600" height="900" poster="/dm-tenant-compare.jpg?v=3" aria-label="28-second animation: two model bike factories, test and live; the differences are circled, three are shown up close, and a report lists them"><source src="/dm-tenant-compare-tall.mp4" type="video/mp4" media="(max-width:699px)"><source src="/dm-tenant-compare.mp4?v=3" type="video/mp4"></video></div>
-<div class="wrap note"><p>It works with SAP Digital Manufacturing and only reads, so it can't change either system. It's a personal project at an early stage: I've tested it on made-up data, not on a live system. The code is private for now.</p><button class="alt" id="starb" type="button" hidden data-pause="Pause" data-play="Play">Play</button></div>
+<div class="wrap note"><p>It works with SAP Digital Manufacturing and only reads, so it can't change either system. It's a personal project at an early stage: I've tested it on made-up data, not on a live system. The code is private for now.</p><div class="acts"><a class="pill" href="/dm-tenant-compare/">How it works</a><button class="alt" id="starb" type="button" hidden data-pause="Pause" data-play="Play">Play</button></div></div>
 <script>
 (function(){
 var v=document.getElementById('star'),b=document.getElementById('starb'),off=matchMedia('(prefers-reduced-motion:reduce)').matches;
